@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RSVP | Tamara &amp; Rocco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">T &amp; R</a>
+    <button class="nav-toggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="story.html">Our Story</a></li>
+      <li><a href="event.html">Event</a></li>
+      <li><a href="rsvp.html" class="active">RSVP</a></li>
+      <li><a href="qa.html">Q&amp;A</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="rsvp-page">
+  <h1 class="section-title">RSVP</h1>
+  <div class="divider"></div>
+  <p class="welcome-text">Kindly respond by <strong>September 1, 2026</strong>. We can't wait to celebrate with you!</p>
+
+  <form
+    id="rsvp-form"
+    class="rsvp-form"
+    action="https://script.google.com/macros/s/AKfycbw3L6j7iEG1Xz2vSfchwge-E6r8Tf5mf8UkLoI_v_us_FcDQlCUht_dwNUTc3my17poVA/exec"
+    method="POST"
+  >
+    <!-- Honeypot spam trap -->
+    <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" />
+
+    <div class="form-row">
+      <div class="field">
+        <label for="first-name">First Name</label>
+        <input type="text" id="first-name" name="First Name" required />
+      </div>
+      <div class="field">
+        <label for="last-name">Last Name</label>
+        <input type="text" id="last-name" name="Last Name" required />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email or Phone</label>
+      <input type="text" id="email" name="Contact Info" placeholder="How can we reach you?" required />
+    </div>
+
+    <div class="field">
+      <label>Will You Be Attending?</label>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="attending" value="Joyfully Accepts" required />
+          Joyfully Accepts
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="attending" value="Regretfully Declines" />
+          Regretfully Declines
+        </label>
+      </div>
+    </div>
+
+    <div data-attending-only>
+      <div class="field">
+        <label for="guest-count">Additional Guests</label>
+        <input type="text" id="guest-count" name="Additional Guests" placeholder="Names of any guests joining you" />
+        <p class="field-hint">Leave blank if it's just you.</p>
+      </div>
+
+      <div class="field">
+        <label for="diet">Dietary Restrictions</label>
+        <input type="text" id="diet" name="Dietary Restrictions" placeholder="Vegetarian, allergies, etc." />
+      </div>
+
+      <div class="field">
+        <label for="stay">Where Will You Be Staying?</label>
+        <input type="text" id="stay" name="Accommodation" placeholder="Hotel name, or 'need a recommendation'" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="message">Message for the Couple</label>
+      <textarea id="message" name="Message" rows="4" placeholder="Leave us a note!"></textarea>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="btn btn-primary">Send RSVP</button>
+    </div>
+
+    <div id="form-status" class="form-status" role="status"></div>
+  </form>
+</main>
+
+<footer class="site-footer">
+  <div class="nav-logo">T &amp; R</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="story.html">Our Story</a>
+    <a href="event.html">Event</a>
+    <a href="rsvp.html">RSVP</a>
+    <a href="qa.html">Q&amp;A</a>
+  </div>
+  <p class="footer-note">With love, Tamara &amp; Rocco &mdash; October 17, 2026</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/rsvp.js"></script>
+</body>
+</html>
