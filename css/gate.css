@@ -17,6 +17,7 @@
 }
 
 .gate-hint {
+  flex-shrink: 0;
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 600;
@@ -38,22 +39,19 @@
 /* ---- Envelope icon (hand-drawn assets exported from Figma) ---- */
 .gate-envelope {
   position: relative;
+  flex-shrink: 0;
   width: 178px;
   height: 168px;
+  margin: 0 auto;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  animation: gate-float 4.6s ease-in-out infinite;
 }
 
-.gate-icon-halo {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 168px;
-  height: 168px;
-  border-radius: 50%;
-  background: #fcf7f2;
+.gate-overlay.is-open .gate-envelope {
+  animation: none;
 }
 
 .gate-icon {
@@ -68,7 +66,6 @@
 
 .gate-icon-closed {
   opacity: 1;
-  animation: gate-icon-peek 3.2s ease-in-out infinite;
 }
 
 .gate-icon-open {
@@ -76,9 +73,17 @@
   transform: scale(0.94);
 }
 
+.gate-envelope:hover .gate-icon-closed {
+  opacity: 0;
+}
+
+.gate-envelope:hover .gate-icon-open {
+  opacity: 1;
+  transform: scale(1);
+}
+
 .gate-overlay.is-open .gate-icon-closed {
   opacity: 0;
-  animation: none;
 }
 
 .gate-overlay.is-open .gate-icon-open {
@@ -86,37 +91,42 @@
   transform: scale(1);
 }
 
-@keyframes gate-icon-peek {
-  0%, 60%, 100% { opacity: 1; }
-  75%, 90% { opacity: 0; }
-}
-
-/* the "open" icon fades in exactly as the "closed" one fades out during the peek */
-.gate-overlay:not(.is-open) .gate-icon-open {
-  animation: gate-icon-peek-inverse 3.2s ease-in-out infinite;
-}
-
-@keyframes gate-icon-peek-inverse {
-  0%, 60%, 100% { opacity: 0; }
-  75%, 90% { opacity: 1; }
+@keyframes gate-float {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  65% {
+    transform: translateY(18px);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.15, 1);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
 
 /* ---- Code word card ---- */
 .gate-form {
-  margin-top: 28px;
+  flex-shrink: 0;
+  margin-top: 0;
+  max-height: 0;
   width: min(320px, 86vw);
   background: #f8f8f8;
   border: 1px solid var(--burgundy);
   border-radius: 20px;
-  padding: 30px 26px;
+  padding: 0 26px;
   box-shadow: 0 10px 30px rgba(75, 29, 63, 0.12);
   opacity: 0;
+  overflow: hidden;
   transform: translateY(10px);
   pointer-events: none;
-  transition: opacity 0.5s ease 0.25s, transform 0.5s ease 0.25s;
+  transition: opacity 0.5s ease 0.25s, transform 0.5s ease 0.25s, max-height 0.5s ease 0.25s, padding 0.5s ease 0.25s, margin 0.5s ease 0.25s;
 }
 
 .gate-overlay.is-open .gate-form {
+  margin-top: 28px;
+  max-height: 600px;
+  padding: 30px 26px;
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
@@ -183,17 +193,8 @@
   position: fixed;
   inset: 0;
   z-index: 10000;
-  background: linear-gradient(120deg, var(--burgundy) 0%, var(--gold) 100%);
-  transform: translateX(-100%);
+  background: linear-gradient(135deg, var(--burgundy) 0%, var(--gold) 100%);
+  clip-path: circle(0px at 50% 50%);
   pointer-events: none;
-}
-
-.gate-wipe.is-sweeping {
-  animation: gate-wipe-sweep 1s cubic-bezier(0.76, 0, 0.24, 1) forwards;
-}
-
-@keyframes gate-wipe-sweep {
-  0% { transform: translateX(-100%); }
-  50% { transform: translateX(0%); }
-  100% { transform: translateX(100%); }
+  transition: clip-path 0.85s cubic-bezier(0.65, 0, 0.35, 1);
 }

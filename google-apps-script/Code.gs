@@ -13,9 +13,8 @@ function doPost(e) {
       p['Last Name'] || '',
       p['Contact Info'] || '',
       p['attending'] || '',
-      p['Additional Guests'] || '',
       p['Dietary Restrictions'] || '',
-      p['Accommodation'] || '',
+      p['Dance Floor Song'] || '',
       p['Message'] || ''
     ]);
 

@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const status = document.getElementById('form-status');
   const submitBtn = form.querySelector('button[type="submit"]');
+  const submitLabel = submitBtn.textContent;
   const attendingRadios = form.querySelectorAll('input[name="attending"]');
   const attendingOnlyFields = form.querySelectorAll('[data-attending-only]');
 
@@ -63,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Send RSVP';
+      submitBtn.textContent = submitLabel;
     }
   });
 });
