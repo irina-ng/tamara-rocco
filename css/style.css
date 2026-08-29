@@ -332,35 +332,6 @@ img {
   font-size: 0.95rem;
 }
 
-/* ---- RSVP CTA banner ---- */
-.rsvp-banner {
-  background: var(--burgundy);
-  color: var(--cream);
-  text-align: center;
-  padding: 80px 24px;
-}
-
-.rsvp-banner h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  margin-bottom: 8px;
-}
-
-.rsvp-banner p {
-  color: var(--blush-light);
-  margin-bottom: 28px;
-}
-
-.rsvp-banner .btn-outline {
-  border-color: var(--cream);
-  color: var(--cream);
-}
-
-.rsvp-banner .btn-outline:hover {
-  background: var(--cream);
-  color: var(--burgundy);
-}
-
 /* ---- Countdown ---- */
 .countdown {
   display: flex;
@@ -427,9 +398,8 @@ img {
   margin-top: 16px;
 }
 
-/* ---- RSVP page ---- */
-.rsvp-page {
-  padding: 150px 24px 100px;
+/* ---- RSVP section ---- */
+.rsvp-inner {
   max-width: 640px;
   margin: 0 auto;
 }

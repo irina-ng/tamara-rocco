@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Entry gate — envelope opening animation + code word
+   Entry gate — envelope open animation + code word + colour wipe reveal
    ========================================================================== */
 
 .gate-overlay {
@@ -19,144 +19,111 @@
 .gate-hint {
   font-family: var(--font-sans);
   font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--burgundy);
-  opacity: 0.75;
-  margin-top: 18px;
-  transition: opacity 0.4s ease;
+  margin-top: 22px;
+  transition: opacity 0.3s ease;
 }
 
 .gate-overlay.is-open .gate-hint {
   opacity: 0;
   pointer-events: none;
-}
-
-/* ---- Envelope ---- */
-.gate-envelope {
-  position: relative;
-  width: min(320px, 82vw);
-  height: min(210px, 54vw);
-  cursor: pointer;
-  perspective: 1200px;
-}
-
-.envelope-pocket {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(160deg, transparent 47%, rgba(75, 29, 63, 0.1) 48%, transparent 49%),
-    linear-gradient(20deg, transparent 47%, rgba(75, 29, 63, 0.1) 48%, transparent 49%),
-    linear-gradient(180deg, var(--blush) 0%, var(--blush-light) 100%);
-  border: 1px solid var(--gold);
-  border-radius: 2px;
-  box-shadow: 0 18px 40px rgba(75, 29, 63, 0.25);
-  z-index: 1;
+  height: 0;
+  margin: 0;
   overflow: hidden;
 }
 
-.envelope-card {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 14%;
-  bottom: 4%;
-  z-index: 2;
-  background: var(--cream);
-  border: 1px solid var(--gold);
-  border-radius: 1px;
+/* ---- Envelope icon ---- */
+.gate-envelope {
+  position: relative;
+  width: 160px;
+  height: 150px;
+  cursor: pointer;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 14px 10px;
-  transform: translateY(14%);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
-  box-shadow: 0 6px 18px rgba(75, 29, 63, 0.18);
+  transition: transform 0.4s ease;
 }
 
-.gate-overlay.is-open .envelope-card {
-  transform: translateY(-58%);
+.gate-overlay.is-open .gate-envelope {
+  transform: scale(0.82);
 }
 
-.envelope-card-script {
-  font-family: var(--font-script);
-  font-size: clamp(1.4rem, 6vw, 2rem);
-  color: var(--burgundy);
-  line-height: 1;
-}
-
-.envelope-card-names {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: clamp(0.85rem, 3vw, 1rem);
-  color: var(--off-black);
-  letter-spacing: 0.5px;
-}
-
-.envelope-card-sub {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--sage);
-}
-
-.envelope-flap {
+.gate-icon-halo {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 52%;
-  background: var(--burgundy);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top center;
-  transform: rotateX(0deg);
-  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
-  z-index: 3;
-  filter: drop-shadow(0 6px 10px rgba(75, 29, 63, 0.2));
-}
-
-.gate-overlay.is-open .envelope-flap {
-  transform: rotateX(-180deg);
-  z-index: 0;
-}
-
-.envelope-seal {
-  position: absolute;
-  top: 46%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 46px;
-  height: 46px;
+  inset: 0;
+  margin: auto;
+  width: 130px;
+  height: 130px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, var(--gold), #9c7a35 75%);
-  color: var(--cream);
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 0.9rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
-  z-index: 4;
+  background: var(--blush-light);
+  opacity: 0.6;
+}
+
+.gate-icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 118px;
+  height: 100px;
+  fill: none;
+  stroke: var(--burgundy);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-.gate-overlay.is-open .envelope-seal {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.6);
+.gate-icon-closed {
+  opacity: 1;
+  animation: gate-icon-peek 3.2s ease-in-out infinite;
 }
 
-/* ---- Code word form ---- */
+.gate-icon-open {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.gate-overlay.is-open .gate-icon-closed {
+  opacity: 0;
+  animation: none;
+}
+
+.gate-overlay.is-open .gate-icon-open {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes gate-icon-peek {
+  0%, 60%, 100% { opacity: 1; }
+  75%, 90% { opacity: 0; }
+}
+
+/* the "open" icon fades in exactly as the "closed" one fades out during the peek */
+.gate-overlay:not(.is-open) .gate-icon-open {
+  animation: gate-icon-peek-inverse 3.2s ease-in-out infinite;
+}
+
+@keyframes gate-icon-peek-inverse {
+  0%, 60%, 100% { opacity: 0; }
+  75%, 90% { opacity: 1; }
+}
+
+/* ---- Code word card ---- */
 .gate-form {
-  margin-top: 36px;
+  margin-top: 28px;
   width: min(320px, 86vw);
+  background: var(--cream);
+  border: 1px solid var(--burgundy);
+  border-radius: 16px;
+  padding: 30px 26px;
+  box-shadow: 0 10px 30px rgba(75, 29, 63, 0.12);
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
-  transition: opacity 0.6s ease 0.55s, transform 0.6s ease 0.55s;
+  transition: opacity 0.5s ease 0.25s, transform 0.5s ease 0.25s;
 }
 
 .gate-overlay.is-open .gate-form {
@@ -172,34 +139,37 @@
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--burgundy);
-  margin-bottom: 10px;
+  margin-bottom: 16px;
 }
 
 .gate-input {
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--burgundy);
-  background: var(--cream);
+  padding: 14px 16px;
+  border: 1px solid var(--blush);
+  border-radius: 10px;
+  background: #fff;
   color: var(--off-black);
   font-family: var(--font-sans);
   font-size: 0.95rem;
   text-align: center;
   letter-spacing: 1px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .gate-input:focus {
-  outline: 2px solid var(--gold);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--burgundy);
 }
 
 .gate-submit {
   width: 100%;
+  border-radius: 10px;
+  letter-spacing: 1.5px;
 }
 
 .gate-error {
   min-height: 1.2em;
-  margin-top: 12px;
+  margin-top: 14px;
   font-size: 0.8rem;
   color: var(--burgundy);
 }
@@ -209,9 +179,29 @@
 }
 
 @keyframes gate-shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(8px); }
-  60% { transform: translateX(-6px); }
-  80% { transform: translateX(6px); }
+  0%, 100% { transform: translateX(0) scale(0.82); }
+  20% { transform: translateX(-8px) scale(0.82); }
+  40% { transform: translateX(8px) scale(0.82); }
+  60% { transform: translateX(-6px) scale(0.82); }
+  80% { transform: translateX(6px) scale(0.82); }
+}
+
+/* ---- Colour wipe reveal ---- */
+.gate-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: linear-gradient(120deg, var(--burgundy) 0%, var(--gold) 100%);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.gate-wipe.is-sweeping {
+  animation: gate-wipe-sweep 1s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes gate-wipe-sweep {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
 }
