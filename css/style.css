@@ -269,7 +269,7 @@ img {
 
 /* ---- Countdown band ---- */
 .countdown-band {
-  background: #ddd4cd;
+  background: linear-gradient(135deg, var(--nude) 0%, var(--blush-light) 100%);
   padding: 70px 24px;
   text-align: center;
 }
