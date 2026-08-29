@@ -4,6 +4,14 @@
             sage green, off-black, gold accents
    ========================================================================== */
 
+@font-face {
+  font-family: 'Royal Wedding';
+  src: url('../fonts/RoyalWedding-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --burgundy: #4b1d3f;
   --burgundy-dark: #2e1226;
@@ -15,7 +23,7 @@
   --gold: #c6a15b;
   --cream: #fbf7f2;
 
-  --font-script: 'Great Vibes', cursive;
+  --font-script: 'Royal Wedding', 'Great Vibes', cursive;
   --font-serif: 'Playfair Display', serif;
   --font-sans: 'Montserrat', sans-serif;
 }
@@ -257,6 +265,21 @@ img {
   gap: 16px;
   flex-wrap: wrap;
   justify-content: center;
+}
+
+/* ---- Hero leaf branch divider ---- */
+.hero-branch {
+  position: relative;
+  width: min(640px, 88vw);
+  aspect-ratio: 1148.7 / 113.66;
+  margin: 4px auto 0;
+}
+
+.branch-leaf {
+  position: absolute;
+  display: block;
+  width: auto;
+  height: auto;
 }
 
 /* ---- Script headings (Figma homepage style) ---- */
