@@ -35,44 +35,34 @@
   overflow: hidden;
 }
 
-/* ---- Envelope icon ---- */
+/* ---- Envelope icon (hand-drawn assets exported from Figma) ---- */
 .gate-envelope {
   position: relative;
-  width: 160px;
-  height: 150px;
+  width: 178px;
+  height: 168px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.4s ease;
-}
-
-.gate-overlay.is-open .gate-envelope {
-  transform: scale(0.82);
 }
 
 .gate-icon-halo {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: 130px;
-  height: 130px;
+  width: 168px;
+  height: 168px;
   border-radius: 50%;
-  background: var(--blush-light);
-  opacity: 0.6;
+  background: #fcf7f2;
 }
 
 .gate-icon {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: 118px;
-  height: 100px;
-  fill: none;
-  stroke: var(--burgundy);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
@@ -115,9 +105,9 @@
 .gate-form {
   margin-top: 28px;
   width: min(320px, 86vw);
-  background: var(--cream);
+  background: #f8f8f8;
   border: 1px solid var(--burgundy);
-  border-radius: 16px;
+  border-radius: 20px;
   padding: 30px 26px;
   box-shadow: 0 10px 30px rgba(75, 29, 63, 0.12);
   opacity: 0;
@@ -146,7 +136,7 @@
   width: 100%;
   padding: 14px 16px;
   border: 1px solid var(--blush);
-  border-radius: 10px;
+  border-radius: 20px;
   background: #fff;
   color: var(--off-black);
   font-family: var(--font-sans);
@@ -163,8 +153,10 @@
 
 .gate-submit {
   width: 100%;
-  border-radius: 10px;
+  border-radius: 20px;
   letter-spacing: 1.5px;
+  background: #46151b;
+  border-color: #46151b;
 }
 
 .gate-error {
@@ -179,11 +171,11 @@
 }
 
 @keyframes gate-shake {
-  0%, 100% { transform: translateX(0) scale(0.82); }
-  20% { transform: translateX(-8px) scale(0.82); }
-  40% { transform: translateX(8px) scale(0.82); }
-  60% { transform: translateX(-6px) scale(0.82); }
-  80% { transform: translateX(6px) scale(0.82); }
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
 }
 
 /* ---- Colour wipe reveal ---- */
