@@ -271,15 +271,19 @@ img {
 .hero-branch {
   position: relative;
   width: min(640px, 88vw);
-  aspect-ratio: 1148.7 / 113.66;
+  aspect-ratio: 1149.116 / 113.66;
   margin: 4px auto 0;
+}
+
+.branch-half {
+  position: absolute;
+  top: 0;
+  height: 100%;
 }
 
 .branch-leaf {
   position: absolute;
   display: block;
-  width: auto;
-  height: auto;
 }
 
 /* ---- Script headings (Figma homepage style) ---- */
