@@ -234,6 +234,7 @@ img {
 
 .hero-names {
   font-family: var(--font-script);
+  font-weight: normal;
   font-size: clamp(3.5rem, 9vw, 6.5rem);
   color: var(--burgundy);
   line-height: 1.1;
@@ -289,6 +290,7 @@ img {
 /* ---- Script headings (Figma homepage style) ---- */
 .script-heading {
   font-family: var(--font-script);
+  font-weight: normal;
   font-size: clamp(2.4rem, 6vw, 3.6rem);
   color: var(--burgundy);
   text-align: center;
@@ -361,6 +363,7 @@ img {
   position: relative;
   z-index: 1;
   font-family: var(--font-script);
+  font-weight: normal;
   font-size: clamp(1.5rem, 3vw, 1.9rem);
   color: var(--burgundy);
   margin-bottom: 10px;
