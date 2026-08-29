@@ -66,23 +66,8 @@
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.75-10-9.5C.5 7.5 3 4 6.5 4c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 4 23.5 7.5 22 11.5 19.5 16.25 12 21 12 21z"/></svg>
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.75-10-9.5C.5 7.5 3 4 6.5 4c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 4 23.5 7.5 22 11.5 19.5 16.25 12 21 12 21z"/></svg>
   </div>
-  <p class="hero-date">Saturday, June 19, 2027</p>
-  <p class="hero-location">The Vine Estate &middot; Richmond, British Columbia</p>
-
-  <div class="countdown" data-countdown="2027-06-19T16:00:00">
-    <div class="countdown-item">
-      <div class="countdown-number" data-days>0</div>
-      <div class="countdown-label">Days</div>
-    </div>
-    <div class="countdown-item">
-      <div class="countdown-number" data-hours>0</div>
-      <div class="countdown-label">Hours</div>
-    </div>
-    <div class="countdown-item">
-      <div class="countdown-number" data-minutes>0</div>
-      <div class="countdown-label">Minutes</div>
-    </div>
-  </div>
+  <p class="hero-date">06.19.2027</p>
+  <p class="hero-location">Mayfair Lakes Golf &amp; Country Club</p>
 
   <div class="hero-actions">
     <a href="#rsvp" class="btn btn-primary">RSVP Now</a>
@@ -90,50 +75,32 @@
   </div>
 </section>
 
-<section class="section">
+<section class="countdown-band">
   <div class="container">
-    <h2 class="section-title">Welcome</h2>
-    <div class="divider"></div>
-    <p class="welcome-text">
-      We can't wait to celebrate the beginning of our forever with the people
-      we love most. Here you'll find everything you need to know about our
-      wedding day &mdash; our story, the details, and where to RSVP. Thank you
-      for being part of our journey!
-    </p>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="container">
-    <h2 class="section-title">The Details</h2>
-    <div class="divider"></div>
-    <p class="section-subtitle">A quick look at what to expect on the day &mdash; full details on the Event page.</p>
-
-    <div class="cards">
-      <div class="card">
-        <div class="card-icon">&#128142;</div>
-        <h3>When</h3>
-        <p>Saturday, June 19, 2027<br />Ceremony begins at 4:00 PM</p>
+    <h2 class="script-heading">Countdown</h2>
+    <div class="countdown" data-countdown="2027-06-19T14:30:00">
+      <div class="countdown-item">
+        <div class="countdown-number" data-days>0</div>
+        <div class="countdown-label">Days</div>
       </div>
-      <div class="card">
-        <div class="card-icon">&#128205;</div>
-        <h3>Where</h3>
-        <p>The Vine Estate<br />Richmond, British Columbia</p>
+      <div class="countdown-item">
+        <div class="countdown-number" data-hours>0</div>
+        <div class="countdown-label">Hours</div>
       </div>
-      <div class="card">
-        <div class="card-icon">&#128717;</div>
-        <h3>Dress Code</h3>
-        <p>Garden Formal<br />Raspberry, blush &amp; sage tones welcome</p>
+      <div class="countdown-item">
+        <div class="countdown-number" data-minutes>0</div>
+        <div class="countdown-label">Minutes</div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="section section-alt" id="rsvp">
+  <img class="rsvp-floral rsvp-floral-left" src="images/floral-left.svg" alt="" aria-hidden="true" />
+  <img class="rsvp-floral rsvp-floral-right" src="images/floral-right.svg" alt="" aria-hidden="true" />
   <div class="container">
     <div class="rsvp-inner">
-      <h2 class="section-title">RSVP</h2>
-      <div class="divider"></div>
+      <h2 class="script-heading">RSVP</h2>
       <p class="welcome-text">Kindly respond by <strong>September 1, 2026</strong>. We can't wait to celebrate with you!</p>
 
       <form
@@ -157,7 +124,7 @@
         </div>
 
         <div class="field">
-          <label for="email">Email or Phone</label>
+          <label for="email">Email</label>
           <input type="text" id="email" name="Contact Info" placeholder="How can we reach you?" required />
         </div>
 
@@ -184,7 +151,7 @@
 
           <div class="field">
             <label for="dance-song">What song is guaranteed to get you out on the dance floor?</label>
-            <input type="text" id="dance-song" name="Dance Floor Song" placeholder="Tell us your pick!" />
+            <input type="text" id="dance-song" name="Dance Floor Song" placeholder="e.g. Likey by Twice, Lover by Taylor Swift" />
           </div>
         </div>
 
@@ -194,13 +161,46 @@
         </div>
 
         <div class="submit-row">
-          <button type="submit" class="btn btn-primary">Send RSVP</button>
+          <button type="submit" class="btn btn-primary">Submit</button>
         </div>
 
         <div id="form-status" class="form-status" role="status"></div>
       </form>
     </div>
   </div>
+</section>
+
+<section class="section" id="event-detail">
+  <div class="container">
+    <h2 class="script-heading">Event Detail</h2>
+    <p class="section-subtitle">More information about the event will be updated here!</p>
+
+    <div class="event-detail-grid">
+      <div class="event-detail-item">
+        <div class="event-detail-glow"></div>
+        <h3>where?</h3>
+        <p>Mayfair Lakes Golf &amp; Country Club<br />5460 Number 7 Rd, Richmond, BC V6V 1R7</p>
+      </div>
+      <div class="event-detail-item">
+        <div class="event-detail-glow"></div>
+        <h3>when again? lol</h3>
+        <p>2:30 ceremony + reception to follow until lateeeeee</p>
+      </div>
+      <div class="event-detail-item">
+        <div class="event-detail-glow"></div>
+        <h3>what to wear?</h3>
+        <p>Cocktail Attire</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-note">
+  <p>Please email for any additional information!</p>
+  <a href="mailto:hung.wedding0425@gmail.com" class="contact-email">
+    <img src="images/envelope-closed.svg" alt="" aria-hidden="true" />
+    hung.wedding0425@gmail.com
+  </a>
 </section>
 
 <footer class="site-footer">

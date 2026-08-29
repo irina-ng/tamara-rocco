@@ -259,6 +259,120 @@ img {
   justify-content: center;
 }
 
+/* ---- Script headings (Figma homepage style) ---- */
+.script-heading {
+  font-family: var(--font-script);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  color: var(--burgundy);
+  text-align: center;
+}
+
+/* ---- Countdown band ---- */
+.countdown-band {
+  background: #ddd4cd;
+  padding: 70px 24px;
+  text-align: center;
+}
+
+/* ---- RSVP floral accents ---- */
+#rsvp {
+  position: relative;
+  overflow: hidden;
+}
+
+.rsvp-floral {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 260px;
+  height: auto;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.rsvp-floral-left {
+  left: -40px;
+}
+
+.rsvp-floral-right {
+  right: -40px;
+}
+
+@media (min-width: 1300px) {
+  .rsvp-floral {
+    display: block;
+  }
+}
+
+/* ---- Event Detail ---- */
+.event-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  margin-top: 56px;
+  text-align: center;
+}
+
+.event-detail-item {
+  position: relative;
+}
+
+.event-detail-glow {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(198, 161, 91, 0.35) 0%, transparent 70%);
+  z-index: 0;
+}
+
+.event-detail-item h3 {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  color: var(--burgundy);
+  margin-bottom: 10px;
+}
+
+.event-detail-item p {
+  position: relative;
+  z-index: 1;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+/* ---- Contact note ---- */
+.contact-note {
+  text-align: center;
+  padding: 60px 24px 90px;
+}
+
+.contact-note p {
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--burgundy);
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+}
+
+.contact-email img {
+  width: 22px;
+  height: 22px;
+}
+
 /* ---- Section titles ---- */
 .section {
   padding: 90px 0;
